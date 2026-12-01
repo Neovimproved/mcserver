@@ -62,7 +62,7 @@ fn server(daemonize: bool) -> color_eyre::Result<()> {
 
     unsafe { daemonize.start() }.wrap_err("Failed to daemonize process")?;
 
-    println!("Successfully daemonized!");
+    println!("Starting");
 
     Runtime::new()
         .wrap_err("Failed to initialize runtime")?
