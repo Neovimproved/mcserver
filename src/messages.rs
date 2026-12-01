@@ -135,10 +135,7 @@ impl fmt::Display for CreateMessage {
             "Create server with path `{}`, software `{}`, version `{}`",
             self.path,
             self.server_software,
-            self.version
-                .map(|v| v.to_string())
-                .as_deref()
-                .unwrap_or("latest")
+            self.version.as_deref().unwrap_or("latest")
         )
     }
 }

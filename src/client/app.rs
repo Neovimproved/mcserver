@@ -401,17 +401,9 @@ impl App {
                             };
 
                             let version = if create_state.version.is_empty() {
-                                log!("Empty!");
                                 None
                             } else {
-                                log!("Parsing `{}`", create_state.version);
-                                match Version::from_str(&create_state.version) {
-                                    Ok(version) => Some(version),
-                                    Err(err) => {
-                                        create_state.error_messages.version.insert(err.to_string());
-                                        return Ok(());
-                                    }
-                                }
+                                Some(Version::from(mem::take(&mut create_state.version)))
                             };
 
                             let message = CreateMessage {

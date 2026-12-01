@@ -1,20 +1,29 @@
 mod base_url;
 mod create;
 mod delete;
-mod version;
 
 mod fabric;
 mod paper;
 mod vanilla;
 
-use std::str::FromStr;
+use std::{ops::Deref, str::FromStr};
 
 use bitcode::{Decode, Encode};
-use derive_more::Display;
+use derive_more::{Display, From};
 
 pub use create::Creator;
 pub use delete::delete;
-pub use version::Version;
+
+#[derive(Clone, Debug, Decode, Display, Encode, From)]
+pub struct Version(String);
+
+impl Deref for Version {
+    type Target = str;
+
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
 
 #[derive(Clone, Copy, Debug, Decode, Default, Display, Encode)]
 pub enum ServerSoftwareType {
